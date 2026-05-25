@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Screening Portal | R2 Ready Alpha Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">R2</div>
+        <span>R2 Ready Alpha Hub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="intake-form.html">Apply Now</a></li>
+        <li><a href="admin-screening.html" class="active">Admin Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom: 2rem;">
+      <h1 style="margin-bottom: 0.5rem;">Alpha Tester Screening Pipeline</h1>
+      <p style="color: var(--neutral-600);">Manage applicant screening, role assignment, and provisioning workflow</p>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--neutral-200);">
+      <button class="tab-btn active" onclick="showTab('pipeline')" id="pipelineTab">
+        <span style="font-weight: 600;">Screening Pipeline</span>
+        <span class="badge badge-primary" style="margin-left: 0.5rem;">24</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('reports')" id="reportsTab">
+        <span style="font-weight: 600;">Reports & Analytics</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('feedback')" id="feedbackTab">
+        <span style="font-weight: 600;">Feedback Management</span>
+      </button>
+    </div>
+
+    <!-- Pipeline View -->
+    <div id="pipelineView">
+      <!-- Summary Stats -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div class="card" style="padding: 1.5rem; margin-bottom: 0;">
+          <div style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Total Applications</div>
+          <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary);">24</div>
+        </div>
+        <div class="card" style="padding: 1.5rem; margin-bottom: 0;">
+          <div style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Qualified</div>
+          <div style="font-size: 2.5rem; font-weight: 700; color: var(--success);">8</div>
+        </div>
+        <div class="card" style="padding: 1.5rem; margin-bottom: 0;">
+          <div style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Provisioned</div>
+          <div style="font-size: 2.5rem; font-weight: 700; color: var(--secondary);">4</div>
+        </div>
+        <div class="card" style="padding: 1.5rem; margin-bottom: 0;">
+          <div style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Active Testers</div>
+          <div style="font-size: 2.5rem; font-weight: 700; color: var(--warning);">3</div>
+        </div>
+      </div>
+
+      <!-- Parked Area (Deferred) -->
+      <div class="parked-area">
+        <div class="pipeline-column-header">
+          <div class="pipeline-column-title">
+            <span>⏸️ Parked Applications</span>
+            <span class="pipeline-column-count" style="background: var(--parked); color: white;">3</span>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--neutral-600); margin: 0;">Applicants deferred from Gate 1 — admin can change status</p>
+        </div>
+        <div class="pipeline-cards">
+          <div class="applicant-card" onclick="openApplicantDetail('APP-007')">
+            <div class="applicant-name">Marcus Chen</div>
+            <div class="applicant-meta">Applied: May 20, 2026 • Program Observer</div>
+            <div class="applicant-tier">
+              <span class="badge badge-parked">Deferred — Limited Domain Experience</span>
+            </div>
+            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--neutral-200);">
+              <select class="form-select" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;" onchange="changeApplicantStatus(this, 'APP-007')">
+                <option value="">Change Status...</option>
+                <option value="under_review">Move to Under Review</option>
+                <option value="gate1_passed">Move to Gate 1 Passed</option>
+                <option value="removed">Mark as Removed</option>
+              </select>
+            </div>
+          </div>
+          <div class="applicant-card" onclick="openApplicantDetail('APP-012')">
+            <div class="applicant-name">Jennifer Wu</div>
+            <div class="applicant-meta">Applied: May 18, 2026 • Facility Operator</div>
+            <div class="applicant-tier">
+              <span class="badge badge-parked">Deferred — Minimal Time Availability</span>
+            </div>
+            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--neutral-200);">
+              <select class="form-select" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;" onchange="changeApplicantStatus(this, 'APP-012')">
+                <option value="">Change Status...</option>
+                <option value="under_review">Move to Under Review</option>
+                <option value="gate1_passed">Move to Gate 1 Passed</option>
+                <option value="removed">Mark as Removed</option>
+              </select>
+            </div>
+          </div>
+          <div class="applicant-card" onclick="openApplicantDetail('APP-019')">
+            <div class="applicant-name">David Park</div>
+            <div class="applicant-meta">Applied: May 15, 2026 • Consultant</div>
+            <div class="applicant-tier">
+              <span class="badge badge-parked">Deferred — Needs Additional Information</span>
+            </div>
+            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--neutral-200);">
+              <select class="form-select" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;" onchange="changeApplicantStatus(this, 'APP-019')">
+                <option value="">Change Status...</option>
+                <option value="under_review">Move to Under Review</option>
+                <option value="gate1_passed">Move to Gate 1 Passed</option>
+                <option value="removed">Mark as Removed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Pipeline Board -->
+      <div class="pipeline-board">
+        
+        <!-- Column 1: Intake -->
+        <div class="pipeline-column">
+          <div class="pipeline-column-header">
+            <div class="pipeline-column-title">
+              <span>📥 Intake</span>
+              <span class="pipeline-column-count">5</span>
+            </div>
+          </div>
+          <div class="pipeline-cards">
+            <div class="applicant-card" onclick="openApplicantDetail('APP-001')">
+              <div class="applicant-name">Sarah Mitchell</div>
+              <div class="applicant-meta">Applied: May 24, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-primary">Received</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Self-selected: Tier 2 (Facility Admin)
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-002')">
+              <div class="applicant-name">James Rodriguez</div>
+              <div class="applicant-meta">Applied: May 24, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-primary">Received</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Self-selected: Tier 5 (Consultant)
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-003')">
+              <div class="applicant-name">Emily Tran</div>
+              <div class="applicant-meta">Applied: May 23, 2026 • Certifying Body</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning">Under Review</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Self-selected: Tier 4 (Reviewer)
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-004')">
+              <div class="applicant-name">Michael Chen</div>
+              <div class="applicant-meta">Applied: May 23, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning">Under Review</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Self-selected: Tier 1 (Org Admin)
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-005')">
+              <div class="applicant-name">Lisa Anderson</div>
+              <div class="applicant-meta">Applied: May 22, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning">Under Review</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Self-selected: Tier 5 (Consultant)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Qualification -->
+        <div class="pipeline-column">
+          <div class="pipeline-column-header">
+            <div class="pipeline-column-title">
+              <span>✓ Qualification</span>
+              <span class="pipeline-column-count">6</span>
+            </div>
+          </div>
+          <div class="pipeline-cards">
+            <div class="applicant-card" onclick="openApplicantDetail('APP-006')">
+              <div class="applicant-name">Robert Johnson</div>
+              <div class="applicant-meta">Applied: May 21, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Gate 1 — Passed</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Awaiting Gate 2 review
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-008')">
+              <div class="applicant-name">Amanda Foster</div>
+              <div class="applicant-meta">Applied: May 20, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Gate 1 — Passed</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Awaiting Gate 2 review
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-009')">
+              <div class="applicant-name">Kevin Patel</div>
+              <div class="applicant-meta">Applied: May 19, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Gate 2 — Qualified</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--success);">
+                Assigned: Tier 5 (Consultant) ✓
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-010')">
+              <div class="applicant-name">Rachel Martinez</div>
+              <div class="applicant-meta">Applied: May 19, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Gate 2 — Qualified</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--success);">
+                Assigned: Tier 2 (Compliance Lead) ✓
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-011')">
+              <div class="applicant-name">Thomas Wright</div>
+              <div class="applicant-meta">Applied: May 18, 2026 • Certifying Body</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning">Gate 2 — Reassigned</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--warning);">
+                Self-selected T4 → Assigned T4 ✓
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-013')">
+              <div class="applicant-name">Nicole Brooks</div>
+              <div class="applicant-meta">Applied: May 17, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning">Gate 2 — Reassigned</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--warning);">
+                Self-selected T1 → Assigned T2 (better fit)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Onboarding -->
+        <div class="pipeline-column">
+          <div class="pipeline-column-header">
+            <div class="pipeline-column-title">
+              <span>📋 Onboarding</span>
+              <span class="pipeline-column-count">4</span>
+            </div>
+          </div>
+          <div class="pipeline-cards">
+            <div class="applicant-card" onclick="openApplicantDetail('APP-014')">
+              <div class="applicant-name">Christopher Lee</div>
+              <div class="applicant-meta">Applied: May 16, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-primary">Onboarding</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                NDA sent • Awaiting signature
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-015')">
+              <div class="applicant-name">Stephanie Garcia</div>
+              <div class="applicant-meta">Applied: May 15, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-primary">Onboarding</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                NDA signed • Provisioning in progress
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-016')">
+              <div class="applicant-name">Brian Thompson</div>
+              <div class="applicant-meta">Applied: May 14, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-secondary">Provisioned</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--secondary);">
+                Account ready • Credentials sent
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-017')">
+              <div class="applicant-name">Angela Davis</div>
+              <div class="applicant-meta">Applied: May 13, 2026 • Certifying Body</div>
+              <div class="applicant-tier">
+                <span class="badge badge-secondary">Provisioned</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--secondary);">
+                Account ready • Credentials sent
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4: Active/Terminal -->
+        <div class="pipeline-column">
+          <div class="pipeline-column-header">
+            <div class="pipeline-column-title">
+              <span>🎯 Active / Terminal</span>
+              <span class="pipeline-column-count">6</span>
+            </div>
+          </div>
+          <div class="pipeline-cards">
+            <div class="applicant-card" onclick="openApplicantDetail('APP-018')">
+              <div class="applicant-name">Daniel Kim</div>
+              <div class="applicant-meta">Provisioned: May 10, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning" style="background: #fef3c7; color: #f59e0b;">Active</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Testing in progress • 2 feedback items
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-020')">
+              <div class="applicant-name">Michelle Turner</div>
+              <div class="applicant-meta">Provisioned: May 9, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning" style="background: #fef3c7; color: #f59e0b;">Active</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Testing in progress • 5 feedback items
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-021')">
+              <div class="applicant-name">Gregory Allen</div>
+              <div class="applicant-meta">Provisioned: May 8, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-warning" style="background: #fef3c7; color: #f59e0b;">Active</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-600);">
+                Testing in progress • 1 feedback item
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-022')">
+              <div class="applicant-name">Patricia Scott</div>
+              <div class="applicant-meta">Completed: May 12, 2026 • Facility Operator</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Completed</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--success);">
+                All tasks complete • 8 feedback items
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-023')">
+              <div class="applicant-name">William Harris</div>
+              <div class="applicant-meta">Completed: May 11, 2026 • Certifying Body</div>
+              <div class="applicant-tier">
+                <span class="badge badge-success">Completed</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--success);">
+                All tasks complete • 6 feedback items
+              </div>
+            </div>
+            <div class="applicant-card" onclick="openApplicantDetail('APP-024')">
+              <div class="applicant-name">Susan Walker</div>
+              <div class="applicant-meta">Removed: May 7, 2026 • Consultant</div>
+              <div class="applicant-tier">
+                <span class="badge badge-neutral">Removed</span>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--neutral-500);">
+                Withdrew from program
+              </div>
+              <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--neutral-200);">
+                <select class="form-select" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;" onchange="changeApplicantStatus(this, 'APP-024')">
+                  <option value="">Change Status...</option>
+                  <option value="under_review">Reinstate to Under Review</option>
+                  <option value="gate1_passed">Reinstate to Gate 1 Passed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Reports View (hidden by default) -->
+    <div id="reportsView" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Alpha Tester Register</h2>
+          <p class="card-subtitle">Complete applicant tracking and status summary</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Name</th>
+                <th>Organization Type</th>
+                <th>Applied</th>
+                <th>Status</th>
+                <th>Assigned Tier</th>
+                <th>Group</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>APP-001</code></td>
+                <td>Sarah Mitchell</td>
+                <td>Facility Operator</td>
+                <td>May 24, 2026</td>
+                <td><span class="badge badge-primary">Received</span></td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>APP-022</code></td>
+                <td>Patricia Scott</td>
+                <td>Facility Operator</td>
+                <td>May 5, 2026</td>
+                <td><span class="badge badge-success">Completed</span></td>
+                <td>Tier 2 (Compliance Lead)</td>
+                <td>Facility — Active Certified</td>
+              </tr>
+              <tr>
+                <td><code>APP-020</code></td>
+                <td>Michelle Turner</td>
+                <td>Consultant</td>
+                <td>May 9, 2026</td>
+                <td><span class="badge badge-warning" style="background: #fef3c7; color: #f59e0b;">Active</span></td>
+                <td>Tier 5 (Consultant)</td>
+                <td>Consultant Group</td>
+              </tr>
+              <tr>
+                <td><code>APP-024</code></td>
+                <td>Susan Walker</td>
+                <td>Consultant</td>
+                <td>May 2, 2026</td>
+                <td><span class="badge badge-neutral">Removed</span></td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <button class="btn btn-primary">Export Full Register (CSV)</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Tester Assignment Matrix</h3>
+          <div style="font-size: 0.875rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--neutral-50); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+              <span><strong>Tier 1 (Org Admin)</strong></span>
+              <span class="badge badge-primary">2 testers</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--neutral-50); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+              <span><strong>Tier 2 (Facility Admin / Lead)</strong></span>
+              <span class="badge badge-primary">5 testers</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--neutral-50); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+              <span><strong>Tier 3 (Contributor)</strong></span>
+              <span class="badge badge-primary">3 testers</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--neutral-50); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+              <span><strong>Tier 4 (Viewer / Observer)</strong></span>
+              <span class="badge badge-primary">2 testers</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--neutral-50); border-radius: var(--radius-sm);">
+              <span><strong>Tier 5 (Consultant)</strong></span>
+              <span class="badge badge-primary">2 testers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Workflow Coverage Report</h3>
+          <div style="font-size: 0.875rem;">
+            <div style="margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span>Facility Management</span>
+                <span style="font-weight: 600;">12 testers</span>
+              </div>
+              <div style="height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+                <div style="width: 85%; height: 100%; background: var(--success);"></div>
+              </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span>Assessment Workflows</span>
+                <span style="font-weight: 600;">10 testers</span>
+              </div>
+              <div style="height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+                <div style="width: 71%; height: 100%; background: var(--success);"></div>
+              </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span>Evidence Management</span>
+                <span style="font-weight: 600;">9 testers</span>
+              </div>
+              <div style="height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+                <div style="width: 64%; height: 100%; background: var(--warning);"></div>
+              </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span>CAPA Workflows</span>
+                <span style="font-weight: 600;">7 testers</span>
+              </div>
+              <div style="height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+                <div style="width: 50%; height: 100%; background: var(--warning);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span>Tenant Isolation</span>
+                <span style="font-weight: 600;">4 testers</span>
+              </div>
+              <div style="height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+                <div style="width: 29%; height: 100%; background: var(--danger);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Management View (hidden by default) -->
+    <div id="feedbackView" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Alpha Feedback Register</h2>
+          <p class="card-subtitle">Triage and route tester-submitted issues</p>
+        </div>
+        <p style="text-align: center; padding: 3rem; color: var(--neutral-500);">
+          Feedback management interface — view feedback collection form at <a href="feedback-form.html">feedback-form.html</a>
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    function showTab(tabName) {
+      // Hide all views
+      document.getElementById('pipelineView').style.display = 'none';
+      document.getElementById('reportsView').style.display = 'none';
+      document.getElementById('feedbackView').style.display = 'none';
+      
+      // Remove active class from all tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      // Show selected view and activate tab
+      if (tabName === 'pipeline') {
+        document.getElementById('pipelineView').style.display = 'block';
+        document.getElementById('pipelineTab').classList.add('active');
+      } else if (tabName === 'reports') {
+        document.getElementById('reportsView').style.display = 'block';
+        document.getElementById('reportsTab').classList.add('active');
+      } else if (tabName === 'feedback') {
+        document.getElementById('feedbackView').style.display = 'block';
+        document.getElementById('feedbackTab').classList.add('active');
+      }
+    }
+
+    function openApplicantDetail(appId) {
+      alert(`Opening detailed view for ${appId}\\n\\nThis would show:\\n• Full application responses\\n• Screening notes\\n• Status change history\\n• Provisioning handoff (if applicable)\\n• Assigned workflows\\n• Feedback submissions`);
+    }
+
+    function changeApplicantStatus(selectElement, appId) {
+      const newStatus = selectElement.value;
+      if (newStatus) {
+        alert(`Status change initiated for ${appId}\\n\\nNew status: ${newStatus}\\n\\nIn production, this would:\\n1. Update the applicant record\\n2. Move card to appropriate pipeline column\\n3. Log the status change\\n4. Trigger any automated notifications`);
+        selectElement.value = '';
+      }
+    }
+  </script>
+
+  <style>
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--neutral-600);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: var(--neutral-50);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+</body>
+</html>

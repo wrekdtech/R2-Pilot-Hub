@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Tester Application | R2 Ready</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">R2</div>
+        <span>R2 Ready Alpha Hub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="intake-form.html" class="active">Apply Now</a></li>
+        <li><a href="admin-screening.html">Admin Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container-narrow">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="margin-bottom: 0.5rem;">Alpha Tester Application</h1>
+      <p style="color: var(--neutral-600);">Complete all three phases to submit your application</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-steps">
+        <div class="progress-step active" data-phase="1">
+          <div class="progress-step-number">1</div>
+          <div class="progress-step-label">Identity & Organization</div>
+        </div>
+        <div class="progress-step" data-phase="2">
+          <div class="progress-step-number">2</div>
+          <div class="progress-step-label">Experience & Capability</div>
+        </div>
+        <div class="progress-step" data-phase="3">
+          <div class="progress-step-number">3</div>
+          <div class="progress-step-label">Focus & Agreement</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <form id="intakeForm" class="card">
+      
+      <!-- PHASE 1: Identity & Organization -->
+      <div class="form-phase active" id="phase1">
+        <div class="card-header">
+          <h2 class="card-title">Phase 1: Identity & Organization</h2>
+          <p class="card-subtitle">Tell us about yourself and your organization</p>
+        </div>
+
+        <!-- Identity Information -->
+        <div class="form-group">
+          <label class="form-label form-label-required" for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label form-label-required" for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="form-input" required>
+          <p class="form-help">You will receive application updates and account credentials at this address</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" name="phone" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label form-label-required" for="jobTitle">Current Job Title / Role</label>
+          <input type="text" id="jobTitle" name="jobTitle" class="form-input" placeholder="e.g., Compliance Manager, Quality Director, Environmental Coordinator" required>
+        </div>
+
+        <!-- Organization Type -->
+        <div class="form-group">
+          <label class="form-label form-label-required">Organization Type</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Select the category that best describes your primary organizational affiliation</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="orgType" value="facility_operator" required>
+              <span><strong>Facility Operator</strong> — Operating an electronics recycling or refurbishment facility</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="orgType" value="consultant" required>
+              <span><strong>Third-Party Consultant</strong> — Providing compliance advisory or consulting services</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="orgType" value="certifying_body" required>
+              <span><strong>Certifying Body / Auditor</strong> — Conducting R2 or e-Stewards audits and certifications</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="orgType" value="program_observer" required>
+              <span><strong>Program Observer</strong> — Industry association, regulatory body, or research organization</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Facility Profile (conditional) -->
+        <div class="form-group" id="facilityProfileGroup" style="display: none;">
+          <label class="form-label form-label-required">Facility Profile</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Describe your facility's current certification status</p>
+          
+          <div style="margin-bottom: 1rem;">
+            <label class="form-label" for="facilityCount">Number of Facilities You Manage</label>
+            <select id="facilityCount" name="facilityCount" class="form-select">
+              <option value="">Select...</option>
+              <option value="1">1 facility</option>
+              <option value="2-3">2-3 facilities</option>
+              <option value="4-10">4-10 facilities</option>
+              <option value="10+">More than 10 facilities</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <label class="form-label">Current Certification Status</label>
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" name="certStatus" value="r2_certified">
+                <span>R2 Certified (current)</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="certStatus" value="estewards_certified">
+                <span>e-Stewards Certified (current)</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="certStatus" value="pursuing_initial">
+                <span>Pursuing initial certification</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="certStatus" value="preparing_recert">
+                <span>Preparing for recertification</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="certStatus" value="none">
+                <span>Not currently certified or pursuing certification</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="geographicScope">Geographic Scope</label>
+            <select id="geographicScope" name="geographicScope" class="form-select">
+              <option value="">Select...</option>
+              <option value="single_location">Single location</option>
+              <option value="regional">Regional (multiple locations, single state/province)</option>
+              <option value="national">National (multiple states/provinces)</option>
+              <option value="international">International operations</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Consultant Profile (conditional) -->
+        <div class="form-group" id="consultantProfileGroup" style="display: none;">
+          <label class="form-label">Consultant Scope</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Describe your consulting practice</p>
+          
+          <div style="margin-bottom: 1rem;">
+            <label class="form-label" for="clientCount">Approximate Number of Client Facilities</label>
+            <select id="clientCount" name="clientCount" class="form-select">
+              <option value="">Select...</option>
+              <option value="1-3">1-3 clients</option>
+              <option value="4-10">4-10 clients</option>
+              <option value="11-25">11-25 clients</option>
+              <option value="25+">More than 25 clients</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Services Provided</label>
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" name="consultServices" value="compliance_advisory">
+                <span>Compliance advisory and gap analysis</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="consultServices" value="certification_prep">
+                <span>Certification preparation and readiness assessment</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="consultServices" value="audit_support">
+                <span>Audit support and corrective action planning</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="consultServices" value="ongoing_management">
+                <span>Ongoing compliance management</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary btn-lg" onclick="nextPhase(2)">
+            Continue to Experience & Capability →
+          </button>
+        </div>
+      </div>
+
+      <!-- PHASE 2: Experience & Capability -->
+      <div class="form-phase" id="phase2" style="display: none;">
+        <div class="card-header">
+          <h2 class="card-title">Phase 2: Experience & Capability</h2>
+          <p class="card-subtitle">Help us understand your domain expertise and testing readiness</p>
+        </div>
+
+        <!-- R2 Context -->
+        <div class="form-group">
+          <label class="form-label form-label-required">Familiarity with R2/e-Stewards Standards</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">How familiar are you with the R2v3.1 or e-Stewards standards?</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="r2Familiarity" value="expert" required>
+              <span><strong>Expert</strong> — I regularly work with R2v3.1 requirements and can cite specific provisions</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="r2Familiarity" value="proficient" required>
+              <span><strong>Proficient</strong> — I have working knowledge and have completed assessments or audits</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="r2Familiarity" value="familiar" required>
+              <span><strong>Familiar</strong> — I understand the general requirements but not detailed provisions</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="r2Familiarity" value="learning" required>
+              <span><strong>Learning</strong> — I'm new to R2/e-Stewards but have compliance experience in other standards</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Domain Experience -->
+        <div class="form-group">
+          <label class="form-label form-label-required">Compliance & Regulatory Background</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Select all areas where you have professional experience</p>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="compliance_management">
+              <span>Compliance program management</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="regulatory_assessment">
+              <span>Regulatory assessment and gap analysis</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="quality_systems">
+              <span>Quality management systems (ISO, QMS)</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="evidence_management">
+              <span>Evidence documentation and management</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="capa_workflows">
+              <span>Corrective action and preventive action (CAPA) workflows</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="audit_preparation">
+              <span>Audit preparation and response</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="domainExp" value="none">
+              <span>None of the above (but interested in learning)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="yearsExperience">Years of Experience in Compliance/Quality Management</label>
+          <select id="yearsExperience" name="yearsExperience" class="form-select">
+            <option value="">Select...</option>
+            <option value="0-1">Less than 1 year</option>
+            <option value="1-3">1-3 years</option>
+            <option value="3-5">3-5 years</option>
+            <option value="5-10">5-10 years</option>
+            <option value="10+">More than 10 years</option>
+          </select>
+        </div>
+
+        <!-- Testing Capability -->
+        <div class="form-group">
+          <label class="form-label form-label-required">Technical Comfort Level</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">How comfortable are you with web-based applications and software testing?</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="techComfort" value="advanced" required>
+              <span><strong>Advanced</strong> — I'm comfortable with technical tools and can troubleshoot issues independently</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="techComfort" value="proficient" required>
+              <span><strong>Proficient</strong> — I use web applications daily and can follow technical instructions</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="techComfort" value="basic" required>
+              <span><strong>Basic</strong> — I can navigate web applications but prefer clear guidance</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="techComfort" value="limited" required>
+              <span><strong>Limited</strong> — I'm not very technical but willing to learn</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label form-label-required">Time Availability During Alpha Cycle</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Testing typically requires 3-6 hours total over 2-4 weeks</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="timeAvailability" value="high" required>
+              <span><strong>High</strong> — I can commit 6+ hours and participate in scheduled sessions</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="timeAvailability" value="moderate" required>
+              <span><strong>Moderate</strong> — I can commit 3-6 hours on a flexible schedule</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="timeAvailability" value="limited" required>
+              <span><strong>Limited</strong> — I can commit 2-3 hours but need flexible timing</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="timeAvailability" value="minimal" required>
+              <span><strong>Minimal</strong> — I can only commit 1-2 hours total</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Data Readiness -->
+        <div class="form-group">
+          <label class="form-label">Testing Data Generation Capability</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Can you generate realistic test data for assigned scenarios?</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="dataReadiness" value="yes_real">
+              <span><strong>Yes, with real data</strong> — I can use anonymized real facility data for testing</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="dataReadiness" value="yes_mock">
+              <span><strong>Yes, with mock data</strong> — I can create realistic mock scenarios and evidence</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="dataReadiness" value="limited">
+              <span><strong>Limited</strong> — I can create basic test data but may need examples</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="dataReadiness" value="need_support">
+              <span><strong>Need support</strong> — I would prefer to work with provided test scenarios</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+          <button type="button" class="btn btn-secondary" onclick="previousPhase(1)">
+            ← Back to Identity & Organization
+          </button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="nextPhase(3)">
+            Continue to Focus & Agreement →
+          </button>
+        </div>
+      </div>
+
+      <!-- PHASE 3: Focus & Agreement -->
+      <div class="form-phase" id="phase3" style="display: none;">
+        <div class="card-header">
+          <h2 class="card-title">Phase 3: Focus & Agreement</h2>
+          <p class="card-subtitle">Select your testing preferences and acknowledge participation terms</p>
+        </div>
+
+        <!-- Preferred Focus -->
+        <div class="form-group">
+          <label class="form-label">Preferred Testing Focus Areas</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Select up to 3 workflow areas you're most interested in testing</p>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="facility_management">
+              <span>Facility creation and management</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="assessment_workflows">
+              <span>Assessment execution and submission</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="evidence_management">
+              <span>Evidence upload and management</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="findings_capa">
+              <span>Findings and CAPA workflows</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="dashboard_reporting">
+              <span>Dashboards and readiness reporting</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="export_audit">
+              <span>Export generation and audit logs</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="permissions_access">
+              <span>Role permissions and access controls</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="focusAreas" value="no_preference">
+              <span>No preference — assign me where needed</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tester Tier Preference -->
+        <div class="form-group">
+          <label class="form-label">Preferred Tester Tier (Self-Selection)</label>
+          <p class="form-help" style="margin-bottom: 0.75rem;">Based on your background, which role tier best matches your expected testing scope? <strong>Note:</strong> Final tier assignment will be confirmed by the administrator during screening.</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="preferredTier" value="tier1_org_admin">
+              <span><strong>Tier 1 — Organizational Administrator</strong> — Multi-facility oversight, organizational dashboards, cross-facility readiness</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="preferredTier" value="tier2_facility_admin">
+              <span><strong>Tier 2 — Facility Administrator / Compliance Lead</strong> — Full facility lifecycle, assessments, evidence, findings, CAPAs, exports</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="preferredTier" value="tier3_contributor">
+              <span><strong>Tier 3 — Facility Contributor</strong> — Evidence upload, assessment responses (no review/closure permissions)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="preferredTier" value="tier4_viewer">
+              <span><strong>Tier 4 — Read-Only Viewer / Observer</strong> — Review-only access, export validation, audit log transparency</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="preferredTier" value="tier5_consultant">
+              <span><strong>Tier 5 — Consultant / Advisor</strong> — Cross-tenant advisory, client-scoped permissions</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Confidentiality Acknowledgment -->
+        <div class="form-group">
+          <label class="form-label form-label-required">Confidentiality & Participation Agreement</label>
+          <div style="padding: 1.5rem; background: var(--neutral-50); border-radius: var(--radius-md); border: 2px solid var(--neutral-200); margin-bottom: 1rem;">
+            <p style="font-size: 0.875rem; margin-bottom: 1rem; color: var(--neutral-700);">
+              By submitting this application, I acknowledge and agree to the following:
+            </p>
+            <ul style="font-size: 0.875rem; margin-left: 1.5rem; color: var(--neutral-700); line-height: 1.8;">
+              <li>I will sign a Non-Disclosure Agreement (NDA) and Pilot Participation Agreement before receiving account access</li>
+              <li>I will maintain confidentiality of all test data, findings, and system details encountered during testing</li>
+              <li>I understand that participation does <strong>not</strong> constitute certification, accreditation, or regulatory approval of any kind</li>
+              <li>I understand that participation does <strong>not</strong> imply endorsement of any compliance claims or assessment conclusions</li>
+              <li>I will provide honest, constructive feedback and distinguish intentional system behavior from genuine defects</li>
+              <li>I understand that test accounts are time-limited and access will expire at the conclusion of the alpha cycle</li>
+              <li>I acknowledge that test data I generate will be handled according to the program's data retention policy</li>
+            </ul>
+          </div>
+          <div class="checkbox-group">
+            <label class="checkbox-option" style="background: var(--primary-light); border: 2px solid var(--primary);">
+              <input type="checkbox" name="acknowledgeTerms" value="yes" required>
+              <span style="font-weight: 600; color: var(--primary-dark);">I have read and agree to these terms</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Optional Comments -->
+        <div class="form-group">
+          <label class="form-label" for="additionalComments">Additional Comments or Questions (Optional)</label>
+          <textarea id="additionalComments" name="additionalComments" class="form-textarea" rows="4" placeholder="Share any additional context, specific interests, or questions about the testing program..."></textarea>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+          <button type="button" class="btn btn-secondary" onclick="previousPhase(2)">
+            ← Back to Experience & Capability
+          </button>
+          <button type="submit" class="btn btn-success btn-lg">
+            Submit Application
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Confirmation Modal (hidden by default) -->
+    <div id="confirmationModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+      <div style="background: white; border-radius: var(--radius-xl); padding: 3rem; max-width: 600px; margin: 2rem; box-shadow: var(--shadow-xl);">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 80px; height: 80px; background: var(--success-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <div style="font-size: 3rem; color: var(--success);">✓</div>
+          </div>
+          <h2 style="color: var(--success); margin-bottom: 0.5rem;">Application Submitted Successfully!</h2>
+          <p style="color: var(--neutral-600); font-size: 1.125rem;">Thank you for your interest in the R2 Ready Alpha Testing Program</p>
+        </div>
+        <div style="background: var(--neutral-50); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <p style="font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Application ID:</strong> <code id="appId" style="background: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-family: var(--font-mono);">ALPHA-2026-001</code></p>
+          <p style="font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Submitted:</strong> <span id="submitTime">May 25, 2026 at 2:34 PM EST</span></p>
+          <p style="font-size: 0.875rem; margin: 0;"><strong>Status:</strong> <span class="badge badge-primary">Received — Under Review</span></p>
+        </div>
+        <div style="margin-bottom: 2rem;">
+          <h4 style="margin-bottom: 0.75rem;">What Happens Next?</h4>
+          <ol style="font-size: 0.875rem; margin-left: 1.5rem; line-height: 1.8; color: var(--neutral-700);">
+            <li>Your application will undergo automatic eligibility screening (Gate 1)</li>
+            <li>Qualified applications proceed to administrative role-fit review (Gate 2)</li>
+            <li>You will receive an email within 3-5 business days with your application status</li>
+            <li>Approved applicants will receive tester group assignment and onboarding materials</li>
+          </ol>
+        </div>
+        <div style="text-align: center;">
+          <button class="btn btn-primary btn-lg" onclick="window.location.href='index.html'">
+            Return to Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Phase navigation
+    function nextPhase(phaseNum) {
+      // Hide all phases
+      document.querySelectorAll('.form-phase').forEach(phase => {
+        phase.style.display = 'none';
+      });
+      
+      // Show target phase
+      document.getElementById('phase' + phaseNum).style.display = 'block';
+      
+      // Update progress indicators
+      document.querySelectorAll('.progress-step').forEach(step => {
+        step.classList.remove('active');
+        const stepPhase = parseInt(step.dataset.phase);
+        if (stepPhase < phaseNum) {
+          step.classList.add('completed');
+        } else {
+          step.classList.remove('completed');
+        }
+      });
+      
+      document.querySelector(`.progress-step[data-phase="${phaseNum}"]`).classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function previousPhase(phaseNum) {
+      nextPhase(phaseNum);
+    }
+
+    // Conditional field visibility
+    document.querySelectorAll('input[name="orgType"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const facilityGroup = document.getElementById('facilityProfileGroup');
+        const consultantGroup = document.getElementById('consultantProfileGroup');
+        
+        if (this.value === 'facility_operator') {
+          facilityGroup.style.display = 'block';
+          consultantGroup.style.display = 'none';
+        } else if (this.value === 'consultant') {
+          facilityGroup.style.display = 'none';
+          consultantGroup.style.display = 'block';
+        } else {
+          facilityGroup.style.display = 'none';
+          consultantGroup.style.display = 'none';
+        }
+      });
+    });
+
+    // Form submission
+    document.getElementById('intakeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Generate mock application ID
+      const timestamp = new Date().getTime();
+      const appId = 'ALPHA-2026-' + String(timestamp).slice(-6);
+      
+      // Show confirmation modal
+      document.getElementById('appId').textContent = appId;
+      document.getElementById('submitTime').textContent = new Date().toLocaleString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        timeZoneName: 'short'
+      });
+      
+      document.getElementById('confirmationModal').style.display = 'flex';
+    });
+
+    // Checkbox limit for focus areas (max 3)
+    const focusCheckboxes = document.querySelectorAll('input[name="focusAreas"]');
+    const noPreferenceCheckbox = document.querySelector('input[name="focusAreas"][value="no_preference"]');
+    
+    focusCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        if (this.value === 'no_preference' && this.checked) {
+          // Uncheck all others
+          focusCheckboxes.forEach(cb => {
+            if (cb !== this) cb.checked = false;
+          });
+        } else if (this.checked) {
+          // Uncheck "no preference"
+          noPreferenceCheckbox.checked = false;
+          
+          // Limit to 3 selections
+          const checkedCount = Array.from(focusCheckboxes).filter(cb => cb.checked && cb.value !== 'no_preference').length;
+          if (checkedCount > 3) {
+            this.checked = false;
+            alert('Please select a maximum of 3 focus areas');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

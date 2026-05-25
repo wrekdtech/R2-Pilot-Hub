@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Tester Feedback Form | R2 Ready</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">R2</div>
+        <span>R2 Ready Alpha Hub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="intake-form.html">Apply Now</a></li>
+        <li><a href="admin-screening.html">Admin Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container-narrow">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="margin-bottom: 0.5rem;">Alpha Tester Feedback Form</h1>
+      <p style="color: var(--neutral-600);">Report functional defects, usability issues, or observations during testing</p>
+    </div>
+
+    <!-- Important Guidelines Alert -->
+    <div class="alert alert-info">
+      <div>
+        <strong style="display: block; margin-bottom: 0.5rem;">Before Submitting Feedback</strong>
+        <p style="margin: 0; font-size: 0.875rem;">
+          Please distinguish between <strong>genuine defects</strong> and <strong>expected system behavior</strong>. If an operation is blocked due to your role's permissions (e.g., a Contributor cannot close a CAPA), this is intentional. Review your tester packet's role guidance before reporting permission-related issues.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feedback Form -->
+    <form id="feedbackForm" class="card">
+      <div class="card-header">
+        <h2 class="card-title">Feedback Submission</h2>
+        <p class="card-subtitle">Provide detailed information to help triage and route your feedback</p>
+      </div>
+
+      <!-- Tester Context -->
+      <div class="form-group">
+        <label class="form-label form-label-required" for="testerName">Your Name</label>
+        <input type="text" id="testerName" name="testerName" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label form-label-required" for="testerEmail">Email</label>
+        <input type="email" id="testerEmail" name="testerEmail" class="form-input" required>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label class="form-label form-label-required" for="assignedTier">Your Assigned Role Tier</label>
+          <select id="assignedTier" name="assignedTier" class="form-select" required>
+            <option value="">Select...</option>
+            <option value="tier1">Tier 1 — Organizational Administrator</option>
+            <option value="tier2">Tier 2 — Facility Administrator / Compliance Lead</option>
+            <option value="tier3">Tier 3 — Facility Contributor</option>
+            <option value="tier4">Tier 4 — Read-Only Viewer / Observer</option>
+            <option value="tier5">Tier 5 — Consultant / Advisor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label form-label-required" for="testerGroup">Your Tester Group</label>
+          <select id="testerGroup" name="testerGroup" class="form-select" required>
+            <option value="">Select...</option>
+            <option value="facility_first_time">Facility — First-Time Seekers</option>
+            <option value="facility_active_cert">Facility — Active Certified</option>
+            <option value="facility_remediation">Facility — Remediation-Focused</option>
+            <option value="consultant">Consultant Group</option>
+            <option value="certification_review">Certification Review Group</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Issue Summary -->
+      <div class="form-group">
+        <label class="form-label form-label-required" for="issueTitle">Issue Summary / Title</label>
+        <input type="text" id="issueTitle" name="issueTitle" class="form-input" placeholder="Brief one-line description of the issue" required>
+        <p class="form-help">Example: "Unable to close CAPA after linking evidence" or "Dashboard readiness score shows NaN"</p>
+      </div>
+
+      <!-- Workflow Area -->
+      <div class="form-group">
+        <label class="form-label form-label-required" for="workflowArea">Workflow Area</label>
+        <select id="workflowArea" name="workflowArea" class="form-select" required>
+          <option value="">Select the primary workflow area affected...</option>
+          <option value="facility_management">Facility Management (creation, editing, scope, status transitions)</option>
+          <option value="assessment_workflows">Assessment Workflows (answering questions, submission, review)</option>
+          <option value="evidence_management">Evidence Management (upload, versioning, review, hash verification)</option>
+          <option value="findings_recommendations">Findings & Recommendations (creation, management)</option>
+          <option value="capa_workflows">CAPA Workflows (creation, state transitions, closure)</option>
+          <option value="dashboard_analytics">Dashboard & Analytics (readiness scoring, cross-facility views, KPIs)</option>
+          <option value="export_snapshots">Export & Snapshots (generation, integrity, download)</option>
+          <option value="audit_logs">Audit Logs (viewing, searching event history)</option>
+          <option value="access_permissions">Access & Permissions (role boundaries, blocked operations, tenant isolation)</option>
+          <option value="navigation_ui">Navigation & UI (interface usability, layout, flow)</option>
+          <option value="performance">Performance (loading times, responsiveness, cold-start behavior)</option>
+          <option value="other">Other (please specify in description)</option>
+        </select>
+      </div>
+
+      <!-- Severity -->
+      <div class="form-group">
+        <label class="form-label form-label-required">Severity</label>
+        <p class="form-help" style="margin-bottom: 0.75rem;">Select the impact level based on the definitions below</p>
+        <div class="radio-group">
+          <label class="radio-option" style="border-left: 4px solid var(--danger);">
+            <input type="radio" name="severity" value="blocker" required>
+            <div>
+              <strong style="color: var(--danger);">Blocker</strong>
+              <p style="font-size: 0.75rem; margin: 0.25rem 0 0 0; color: var(--neutral-600);">
+                Prevents testing from continuing. The application crashes, critical functionality is completely broken, or data loss occurs.
+              </p>
+            </div>
+          </label>
+          <label class="radio-option" style="border-left: 4px solid var(--warning);">
+            <input type="radio" name="severity" value="major" required>
+            <div>
+              <strong style="color: var(--warning);">Major</strong>
+              <p style="font-size: 0.75rem; margin: 0.25rem 0 0 0; color: var(--neutral-600);">
+                Significant functional defect affecting core workflows. A workaround may exist but is not obvious or requires substantial effort.
+              </p>
+            </div>
+          </label>
+          <label class="radio-option" style="border-left: 4px solid var(--primary);">
+            <input type="radio" name="severity" value="minor" required>
+            <div>
+              <strong style="color: var(--primary);">Minor</strong>
+              <p style="font-size: 0.75rem; margin: 0.25rem 0 0 0; color: var(--neutral-600);">
+                Functional issue with minimal impact. Workflow can proceed with minor inconvenience. Cosmetic bugs or inconsistent labeling.
+              </p>
+            </div>
+          </label>
+          <label class="radio-option" style="border-left: 4px solid var(--neutral-400);">
+            <input type="radio" name="severity" value="ux_observation" required>
+            <div>
+              <strong style="color: var(--neutral-700);">UX Observation</strong>
+              <p style="font-size: 0.75rem; margin: 0.25rem 0 0 0; color: var(--neutral-600);">
+                Not a defect but a usability concern. Examples: confusing labels, non-intuitive flow, unclear instructions, or suggested improvement.
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Steps to Reproduce -->
+      <div class="form-group">
+        <label class="form-label form-label-required" for="stepsToReproduce">Steps to Reproduce</label>
+        <textarea id="stepsToReproduce" name="stepsToReproduce" class="form-textarea" rows="6" placeholder="1. Navigate to...&#10;2. Click on...&#10;3. Enter...&#10;4. Observe..." required></textarea>
+        <p class="form-help">Provide step-by-step instructions so the development team can reproduce the issue consistently</p>
+      </div>
+
+      <!-- Expected vs Actual Behavior -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label class="form-label form-label-required" for="expectedBehavior">Expected Behavior</label>
+          <textarea id="expectedBehavior" name="expectedBehavior" class="form-textarea" rows="4" placeholder="What should have happened?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label form-label-required" for="actualBehavior">Actual Behavior</label>
+          <textarea id="actualBehavior" name="actualBehavior" class="form-textarea" rows="4" placeholder="What actually happened?" required></textarea>
+        </div>
+      </div>
+
+      <!-- Additional Context -->
+      <div class="form-group">
+        <label class="form-label" for="additionalContext">Additional Context (Optional)</label>
+        <textarea id="additionalContext" name="additionalContext" class="form-textarea" rows="4" placeholder="Browser type, screen size, error messages, console logs, or any other relevant details..."></textarea>
+      </div>
+
+      <!-- Screenshot / Evidence Upload (simulated) -->
+      <div class="form-group">
+        <label class="form-label" for="screenshot">Screenshot or Supporting Evidence (Optional)</label>
+        <div style="border: 2px dashed var(--neutral-300); border-radius: var(--radius-md); padding: 2rem; text-align: center; background: var(--neutral-50);">
+          <p style="margin-bottom: 1rem; color: var(--neutral-600);">
+            📎 Drop files here or click to browse
+          </p>
+          <input type="file" id="screenshot" name="screenshot" accept="image/*,.pdf" style="display: none;">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('screenshot').click()">
+            Choose File
+          </button>
+          <p style="font-size: 0.75rem; margin-top: 0.75rem; color: var(--neutral-500);">
+            Accepted formats: PNG, JPG, PDF • Max 5MB
+          </p>
+        </div>
+      </div>
+
+      <!-- Admin Triage Section (would be hidden for testers, shown for admin review) -->
+      <div style="border-top: 2px solid var(--neutral-200); padding-top: 1.5rem; margin-top: 2rem; background: var(--neutral-50); padding: 1.5rem; border-radius: var(--radius-md);">
+        <h4 style="margin-bottom: 1rem; color: var(--neutral-700);">
+          🔒 Administrator Triage Section
+          <span style="font-size: 0.75rem; font-weight: 400; color: var(--neutral-500);">(Hidden from testers, shown here for prototype demonstration)</span>
+        </h4>
+        
+        <div class="form-group">
+          <label class="form-label" for="triageClassification">Triage Classification</label>
+          <select id="triageClassification" name="triageClassification" class="form-select">
+            <option value="pending">Pending Review</option>
+            <option value="confirmed_defect">Confirmed Defect → Route to Dev Team</option>
+            <option value="expected_behavior">Expected Behavior → Orientation Gap</option>
+            <option value="ux_issue">UX Issue → Product Design Queue</option>
+            <option value="enhancement">Enhancement Request → Backlog</option>
+            <option value="needs_dev_input">Needs Developer Input → Cannot Reproduce</option>
+            <option value="duplicate">Duplicate → Link to Original Report</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="triageNotes">Triage Notes</label>
+          <textarea id="triageNotes" name="triageNotes" class="form-textarea" rows="3" placeholder="Admin notes for routing decision, reproducibility status, or tester follow-up needed..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="assignedTo">Assigned To</label>
+          <select id="assignedTo" name="assignedTo" class="form-select">
+            <option value="">Unassigned</option>
+            <option value="dev_team">Development Team</option>
+            <option value="product_design">Product / UX Design</option>
+            <option value="hub_admin">Hub Administrator (tester follow-up)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div style="margin-top: 2rem; text-align: center;">
+        <button type="submit" class="btn btn-primary btn-lg btn-block">
+          Submit Feedback
+        </button>
+        <p style="font-size: 0.875rem; color: var(--neutral-500); margin-top: 1rem;">
+          You will receive a confirmation email with your feedback ID once submitted
+        </p>
+      </div>
+    </form>
+
+    <!-- Confirmation Modal -->
+    <div id="feedbackConfirmationModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+      <div style="background: white; border-radius: var(--radius-xl); padding: 3rem; max-width: 600px; margin: 2rem; box-shadow: var(--shadow-xl);">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 80px; height: 80px; background: var(--success-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <div style="font-size: 3rem; color: var(--success);">✓</div>
+          </div>
+          <h2 style="color: var(--success); margin-bottom: 0.5rem;">Feedback Submitted Successfully!</h2>
+          <p style="color: var(--neutral-600); font-size: 1.125rem;">Thank you for helping improve R2 Ready</p>
+        </div>
+        <div style="background: var(--neutral-50); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <p style="font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Feedback ID:</strong> <code id="feedbackId" style="background: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-family: var(--font-mono);">FB-2026-001</code></p>
+          <p style="font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Submitted:</strong> <span id="feedbackTime">May 25, 2026 at 3:15 PM EST</span></p>
+          <p style="font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Workflow Area:</strong> <span id="feedbackArea">CAPA Workflows</span></p>
+          <p style="font-size: 0.875rem; margin: 0;"><strong>Status:</strong> <span class="badge badge-warning">Pending Triage</span></p>
+        </div>
+        <div style="margin-bottom: 2rem;">
+          <h4 style="margin-bottom: 0.75rem;">What Happens Next?</h4>
+          <ol style="font-size: 0.875rem; margin-left: 1.5rem; line-height: 1.8; color: var(--neutral-700);">
+            <li>The hub administrator will review and triage your feedback within 1-2 business days</li>
+            <li>Confirmed defects are routed to the development team</li>
+            <li>You will receive an email update when your feedback status changes</li>
+            <li>If additional information is needed, the administrator will reach out directly</li>
+          </ol>
+        </div>
+        <div style="text-align: center;">
+          <button class="btn btn-primary btn-lg" onclick="closeFeedbackModal()">
+            Submit Another Issue
+          </button>
+          <button class="btn btn-secondary" onclick="window.location.href='index.html'" style="margin-left: 1rem;">
+            Return to Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Form submission
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Generate mock feedback ID
+      const timestamp = new Date().getTime();
+      const feedbackId = 'FB-2026-' + String(timestamp).slice(-6);
+      
+      // Get workflow area text
+      const workflowSelect = document.getElementById('workflowArea');
+      const workflowText = workflowSelect.options[workflowSelect.selectedIndex].text.split(' (')[0];
+      
+      // Show confirmation modal
+      document.getElementById('feedbackId').textContent = feedbackId;
+      document.getElementById('feedbackTime').textContent = new Date().toLocaleString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        timeZoneName: 'short'
+      });
+      document.getElementById('feedbackArea').textContent = workflowText;
+      
+      document.getElementById('feedbackConfirmationModal').style.display = 'flex';
+    });
+
+    function closeFeedbackModal() {
+      document.getElementById('feedbackConfirmationModal').style.display = 'none';
+      document.getElementById('feedbackForm').reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // File upload simulation
+    document.getElementById('screenshot').addEventListener('change', function(e) {
+      if (e.target.files.length > 0) {
+        const fileName = e.target.files[0].name;
+        alert(`File selected: ${fileName}\n\nIn production, this would upload to secure storage and attach to the feedback record.`);
+      }
+    });
+  </script>
+</body>
+</html>
